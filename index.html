@@ -92,9 +92,22 @@ button {
 
 <div class="container">
 
+<div id="lock">
+
+<h1>🔒 For Joy Only ❤️</h1>
+
+<p>A little surprise made with love</p>
+
+<button onclick="unlock()">Open ❤️</button>
+
+</div>
+
+
+<div id="main" style="display:none;">
+
 <div class="heart" onclick="openLetter()">❤️</div>
 
-<h1>For Joy ❤️</h1>
+<h1>For <span class="gold">Joy</span> ❤️</h1>
 
 <p>Tap the heart to begin</p>
 
@@ -147,14 +160,69 @@ Donell 🤍
 
 <script>
 
+let taps = 0;
+
+function unlock(){
+  document.getElementById("lock").style.display="none";
+  document.getElementById("main").style.display="block";
+}
+
 function openLetter(){
-document.getElementById("letter").classList.remove("hidden");
+  document.getElementById("letter").classList.remove("hidden");
+
+  taps++;
+
+  if(taps === 7){
+    alert("❤️ Secret message: Thank you for making my world brighter. I love you, Joy ❤️");
+  }
 }
 
 function playMusic(){
-alert("Our song will play here soon ❤️");
+  alert("Our song will be added here soon ❤️");
 }
 
+
+setInterval(function(){
+
+let petal = document.createElement("div");
+
+petal.className="petals";
+petal.innerHTML="🌹";
+
+petal.style.left=Math.random()*100+"%";
+
+document.body.appendChild(petal);
+
+setTimeout(function(){
+petal.remove();
+},8000);
+
+},500);
+.gold {
+  color:#ffd700;
+  text-shadow:0 0 15px #ffd700;
+}
+
+.petals {
+  position:fixed;
+  top:-20px;
+  font-size:25px;
+  animation:fall 8s linear infinite;
+  z-index:5;
+}
+
+@keyframes fall {
+  from {
+    transform:translateY(-10vh) rotate(0deg);
+  }
+  to {
+    transform:translateY(110vh) rotate(360deg);
+  }
+}
+
+#lock {
+  margin-top:100px;
+  }
 </script>
 
 </body>

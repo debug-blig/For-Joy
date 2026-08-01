@@ -6,53 +6,75 @@
 
 <style>
 body {
-  margin: 0;
-  height: 100vh;
-  background: linear-gradient(#050816, #1a1033);
-  color: white;
-  font-family: Georgia, serif;
-  text-align: center;
-  overflow-x: hidden;
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(#020617,#241238);
+  color:white;
+  font-family:Georgia,serif;
+  text-align:center;
+  overflow-x:hidden;
 }
 
 .stars {
-  position: fixed;
-  width: 100%;
-  height: 100%;
-  background-image: radial-gradient(white 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: .4;
+  position:fixed;
+  inset:0;
+  background-image:radial-gradient(white 1px, transparent 1px);
+  background-size:35px 35px;
+  animation:move 20s linear infinite;
+  opacity:.5;
+}
+
+@keyframes move {
+  from {background-position:0 0;}
+  to {background-position:100px 100px;}
 }
 
 .container {
-  position: relative;
-  padding: 40px 25px;
+  position:relative;
+  padding:40px 25px;
 }
 
 .heart {
-  font-size: 70px;
-  animation: pulse 1.5s infinite;
+  font-size:80px;
+  animation:pulse 1.5s infinite;
+  cursor:pointer;
 }
 
 @keyframes pulse {
-  50% { transform: scale(1.2); }
+  50% {transform:scale(1.2);}
 }
 
 h1 {
-  color: #ffd700;
+  color:#ffd700;
+  font-size:35px;
+}
+
+button {
+  background:#ffd700;
+  border:none;
+  padding:12px 25px;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
 }
 
 .letter {
-  background: rgba(255,255,255,0.1);
-  padding: 25px;
-  border-radius: 20px;
-  line-height: 1.8;
-  margin-top: 30px;
+  margin-top:35px;
+  padding:25px;
+  border-radius:25px;
+  background:rgba(255,255,255,.12);
+  line-height:1.8;
+  backdrop-filter:blur(5px);
+}
+
+.hidden {
+  display:none;
 }
 
 .footer {
-  margin-top: 40px;
-  font-size: 22px;
+  margin-top:50px;
+  font-size:22px;
+  color:#ffd700;
 }
 </style>
 
@@ -64,32 +86,39 @@ h1 {
 
 <div class="container">
 
-<div class="heart">❤️</div>
+<div class="heart" onclick="openLetter()">❤️</div>
 
 <h1>For Joy ❤️</h1>
 
-<p>Happy National Girlfriend's Day</p>
+<p>Tap the heart to begin</p>
 
-<div class="letter">
+<button onclick="playMusic()">🎵 Play our song</button>
+
+<audio id="music">
+</audio>
+
+<div id="letter" class="letter hidden">
+
+<h2>Happy National Girlfriend's Day ❤️</h2>
 
 <p>
-My Love Joy,
+My beautiful Joy,
 </p>
 
 <p>
 Today I just want you to know how grateful I am to have you in my life.
-Thank you for your kindness, your smile, your patience, and for being someone who makes my days brighter.
+Thank you for your kindness, your patience, your smile, and for the happiness you bring me.
 </p>
 
 <p>
 Every conversation and every moment we share means more to me than words can explain.
-I look forward to creating more memories, growing together, and walking through life side by side.
+I look forward to creating many more memories with you.
 </p>
 
 <p>
 We don't have a picture together yet, and that's okay.
-One day we'll come back to this page and replace these stars with our first photo together.
-Until then, this is a reminder of how special you are to me.
+One day we will come back here and replace these stars with our first photo together.
+Until then, this page is a reminder of how special you are to me.
 </p>
 
 <p>
@@ -109,6 +138,18 @@ Donell 🤍
 </div>
 
 </div>
+
+<script>
+
+function openLetter(){
+document.getElementById("letter").classList.remove("hidden");
+}
+
+function playMusic(){
+alert("Our song will play here soon ❤️");
+}
+
+</script>
 
 </body>
 </html>
